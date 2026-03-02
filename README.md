@@ -1,150 +1,60 @@
-\# 🎬 Sistema de Gestión de Streaming
+# 🎬 Sistema de Gestión de Streaming en Go
 
+## 📌 Información del Proyecto
 
+- **Asignatura:** Programación Orientada a Objetos
+- **Proyecto Final:** Integración de conocimientos de 8 semanas
+- **Fecha:** 1 de marzo de 2026
+- **Integrantes:**  Kevin Córdova
+  
+---
 
-\## 📖 Descripción del Proyecto
+## 🎯 Objetivo del Proyecto
 
-
-
-El presente proyecto corresponde al desarrollo de un Sistema de Gestión de Streaming implementado en el lenguaje Go.
-
-
-
-El sistema fue desarrollado aplicando los principios de:
-
-
-
-\- Programación Orientada a Objetos
-
-\- Encapsulación
-
-\- Interfaces
-
-\- Manejo de errores
-
-\- Estructuras de datos
-
-\- Arquitectura modular por paquetes
-
-
+Desarrollar una API REST en el lenguaje Go que simule un sistema de gestión de una plataforma de streaming, integrando los conocimientos adquiridos durante el curso como estructuras de datos, funciones, modularización, servicios web y serialización en formato JSON.
 
 ---
 
+## 📖 Descripción General
 
+El proyecto consiste en una API desarrollada en Go que permite gestionar usuarios, contenidos y suscripciones de una plataforma de streaming.  
 
-\## 🧠 Objetivo Académico
+Se implementaron múltiples servicios web que permiten consultar información y registrar nuevos datos mediante solicitudes HTTP.
 
-
-
-Aplicar estructuras de datos en la resolución de problemas, implementando adecuadamente interfaces dentro de un entorno de programación orientado a objetos.
-
-
+La comunicación entre el cliente y el servidor se realiza mediante formato JSON.
 
 ---
 
+## 🛠 Tecnologías Utilizadas
 
-
-\## 🏗 Arquitectura del Sistema
-
-
-
-El proyecto está organizado en paquetes independientes:
-
-
-
-streamingsystem/
-
-│ main.go
-
-│ go.mod
-
-│ README.md
-
-│
-
-├── usuarios/
-
-│ └── usuario.go
-
-│
-
-├── contenido/
-
-│ └── contenido.go
-
-│
-
-├── streaming/
-
-│ └── plataforma.go
-
-
+- Lenguaje **Go (Golang)**
+- Servicios Web REST
+- Protocolo HTTP
+- Serialización JSON
+- Control de versiones con Git y GitHub
 
 ---
 
+## 🌐 Servicios Web Implementados
 
+| Método | Endpoint | Descripción |
+|--------|----------|------------|
+| GET | / | Mensaje de bienvenida |
+| GET | /usuarios | Lista todos los usuarios |
+| GET | /contenido | Lista todos los contenidos |
+| GET | /suscripciones | Lista los planes disponibles |
+| GET | /reproducir | Simula la reproducción de contenido |
+| GET | /login | Simula inicio de sesión |
+| POST | /agregar-usuario | Agrega un nuevo usuario |
+| POST | /agregar-contenido | Agrega nuevo contenido |
 
-\## 🗂 Estructuras de Datos Utilizadas
-
-
-
-\- `map\[string]\*Usuario` → Para almacenar usuarios registrados.
-
-\- `\[]\*Contenido` → Para gestionar el catálogo de contenidos.
-
-\- `\[]string` → Para almacenar el historial de reproducción.
-
-
-
-Estas estructuras permiten eficiencia en búsqueda y almacenamiento dinámico.
-
-
+✔ Se implementaron **8 servicios web**, cumpliendo el requisito del proyecto.
 
 ---
 
+## 🔄 Serialización JSON
 
-
-\## 🔐 Encapsulación
-
-
-
-Los atributos de las estructuras fueron declarados privados (iniciando con letra minúscula).
-
-
-
-El acceso se realiza mediante métodos públicos como:
-
-
-
-\- `GetNombre()`
-
-\- `PuedeAcceder()`
-
-
-
-Esto garantiza control sobre la información interna del sistema.
-
-
-
----
-
-
-
-\## 🧩 Interfaces Implementadas
-
-
-
-Se definió la interfaz:
-
-
+La comunicación de datos entre el servidor y el cliente se realiza mediante serialización JSON utilizando:
 
 ```go
-
-type Reproducible interface {
-
-&nbsp;   Reproducir() string
-
-}
-
-
-
+json.NewEncoder(w).Encode(...)
